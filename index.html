@@ -218,6 +218,32 @@ table.data th,table.kv th{background:#e7f6f2 !important}
 .box > :first-child,.box .ps > :first-child{margin-top:0 !important} .box > :last-child,.box .ps > :last-child{margin-bottom:0 !important}
 #side a.on small,#side a.on span{color:#fff !important}
 .box-o .qh button.qt{border-radius:14px !important}
+/* ===== phone / small screen ===== */
+@media (max-width:900px){
+  body{font-size:16px}
+  main{margin-left:0 !important;padding:58px 10px 40px !important;max-width:100% !important}
+  #side{top:46px !important;width:84% !important;max-width:320px;z-index:30;box-shadow:4px 0 18px rgba(0,0,0,.35)}
+  #tools{left:0;right:0;top:0;padding:8px 10px;background:#ffffffee;justify-content:flex-start;flex-wrap:wrap;gap:6px;z-index:40;box-shadow:0 1px 6px rgba(0,0,0,.08)}
+  #tools button{font-size:13px;padding:5px 9px}
+  header h1,main > h1{font-size:1.3em !important}
+  .prac{padding:14px 12px !important;margin:12px 0 !important}
+  .phead{flex-wrap:wrap;gap:10px}
+  .box{padding:10px 12px}
+  table{display:block;overflow-x:auto;max-width:100%}
+  .two{flex-direction:column}
+  pre,.code,.cli,.wbe,.wb,.ao,.jp{max-width:100%;overflow-x:auto}
+  .vt{flex-wrap:wrap} .vt button{font-size:12.5px;padding:6px 10px}
+  .qh{flex-wrap:wrap}
+  .jp .pmt{flex:0 0 8px}
+  .aim,.ps p,ol.obs li{text-align:left !important}
+}
+/* problem statement data tables */
+.box-s table.data{background:#fffaf0;border-collapse:separate;border-spacing:0;border:1.5px solid #a28bf0;border-radius:10px !important;overflow:hidden;box-shadow:0 2px 6px rgba(124,92,214,.12)}
+.box-s table.data th{background:#7c5cd6 !important;color:#ffffff;border:0;border-right:1px solid #9a80e4;padding:6px 12px;font-weight:600}
+.box-s table.data th:last-child{border-right:0}
+.box-s table.data td{border:0;border-top:1px solid #f1dcc0;border-right:1px solid #f1dcc0;color:#2b2540;padding:5px 12px}
+.box-s table.data td:last-child{border-right:0}
+.box-s table.data td{background:#fffaf0} .box-s table.data tr:nth-child(even) td{background:#ffefd9}
 
 </style></head><body>
 <nav id="side"><h1>CS (083) Practicals<br><small style="font-weight:400;color:#8fa3c8">Class XII &middot; 2026-27</small></h1>
@@ -3616,6 +3642,8 @@ document.querySelectorAll('button.tg').forEach(function(b){b.addEventListener('c
 var sb=document.getElementById('sb');function setside(h){document.body.classList.toggle('noside',h);sb.innerHTML=h?'&#9776; Show list':'&#9776; Hide list';try{localStorage.setItem('noside',h?'1':'0');}catch(e){}}
 sb.addEventListener('click',function(){setside(!document.body.classList.contains('noside'));});
 try{if(localStorage.getItem('noside')==='1')setside(true);}catch(e){}
+var mob=window.matchMedia('(max-width:900px)');if(mob.matches)setside(true);
+document.querySelectorAll('#side a').forEach(function(a){a.addEventListener('click',function(){if(mob.matches)setside(true);});});
 var fs=18;function setfs(){document.body.style.setProperty('--fs',fs+'px');}
 document.getElementById('lg').addEventListener('click',function(){fs=Math.min(fs+2,32);setfs();});
 document.getElementById('sm').addEventListener('click',function(){fs=Math.max(fs-2,12);setfs();});
